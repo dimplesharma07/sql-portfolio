@@ -93,7 +93,7 @@ BEGIN
 IF NOT EXISTS(SELECT 1 FROM dim_doctors WHERE doctor_id = p_doctor_id)
 THEN RAISE EXCEPTION 'Doctor ID % not found', p_doctor_id;
 END IF;
-IF p_booking_date > p_app_date THEN  RAISE EXCEPTION 'Booking date cannot be after
+IF p_booking_date > p_appt_date THEN  RAISE EXCEPTION 'Booking date cannot be after
 appointment date';
 END IF;
 IF p_billing_amount < 0 THEN
@@ -122,7 +122,7 @@ billing_amount,
 currency,
 follow_up_required)
 VALUES( p_appt_id, v_patient_key,p_doctor_id,
-p_appt-date,
+p_appt_date,
 p_booking_date,
 p_billing_amount,
 p_currency,
